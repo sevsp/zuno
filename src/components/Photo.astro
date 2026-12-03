@@ -1,0 +1,35 @@
+---
+/*
+  Foto provisional. Cuando ZUNO entregue las fotografías reales, reemplazar el
+  contenido por <Image src={...} alt={alt} /> de 'astro:assets' (WebP/AVIF y
+  tamaños responsivos). El resto del sitio no cambia.
+  TODO(ZUNO): fotografías reales.
+*/
+interface Props {
+  ratio?: string; // ej. '4 / 5'
+  label?: string;
+  alt?: string;
+  tone?: 'light' | 'dark';
+  class?: string;
+}
+const { ratio = '4 / 3', label = '', alt = '', tone = 'light', class: cls = '' } = Astro.props;
+---
+
+<div class:list={['photo', `photo--${tone}`, cls]} style={`--ratio:${ratio}`} role="img" aria-label={alt}>
+  <span>{label}</span>
+</div>
+
+<style>
+  .photo {
+    width: 100%;
+    aspect-ratio: var(--ratio);
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #e4e5dc, #c9cbbd);
+    color: var(--accent);
+    font-size: 0.75rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+  .photo--dark { background: linear-gradient(135deg, #3b5a49, #1f362a); color: rgb(255 255 255 / 0.5); }
+</style>

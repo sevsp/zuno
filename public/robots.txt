@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# TODO(ZUNO): añadir la línea Sitemap cuando se active el mapa del sitio

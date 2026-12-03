@@ -1,0 +1,98 @@
+{
+  "lang": { "name": "Español", "short": "ES", "htmlLang": "es" },
+  "meta": {
+    "siteName": "ZUNO PRESTIGE LLC",
+    "home": { "title": "ZUNO PRESTIGE LLC | From Nature to Art", "description": "[PROVISIONAL] Flores premium para compradores internacionales." },
+    "about": { "title": "Sobre nosotros | ZUNO PRESTIGE LLC", "description": "[PROVISIONAL] Nuestra historia, filosofía, misión y visión." },
+    "essence": { "title": "Nuestra esencia | ZUNO PRESTIGE LLC", "description": "[PROVISIONAL] Nuestros valores, calidad y compromiso con el comercio internacional." },
+    "gallery": { "title": "Galería | ZUNO PRESTIGE LLC", "description": "[PROVISIONAL] Fotografías y videos de nuestras flores y florícolas." },
+    "contact": { "title": "Contacto | ZUNO PRESTIGE LLC", "description": "[PROVISIONAL] Ponte en contacto con ZUNO PRESTIGE LLC." }
+  },
+  "common": {
+    "photo": "Foto",
+    "viewFull": "Ver en tamaño completo",
+    "close": "Cerrar",
+    "prev": "Anterior",
+    "next": "Siguiente",
+    "skip": "Saltar al contenido"
+  },
+  "nav": {
+    "label": "Navegación principal",
+    "home": "Inicio",
+    "about": "Sobre nosotros",
+    "essence": "Nuestra esencia",
+    "gallery": "Galería",
+    "contact": "Contacto",
+    "menu": "Menú",
+    "switchLanguage": "Switch to English"
+  },
+  "home": {
+    "hero": { "eyebrow": "ZUNO PRESTIGE LLC", "title": "From Nature to Art", "scroll": "Desliza" },
+    "statement": {
+      "text": "[PROVISIONAL] Una frase breve y poética sobre las flores y lo que nos hacen sentir.",
+      "cta": "Contáctanos"
+    },
+    "band": {
+      "text": "[PROVISIONAL] Una frase sobre calidad y excelencia floral.",
+      "cta": "Nuestra esencia"
+    },
+    "story": {
+      "eyebrow": "Nuestra historia",
+      "title": "[PROVISIONAL] Una breve presentación de ZUNO PRESTIGE LLC",
+      "text": "[PROVISIONAL] Dos o tres frases sobre quiénes somos, a proporcionar por ZUNO.",
+      "cta": "Sobre nosotros"
+    },
+    "social": { "text": "Síguenos en Instagram", "handle": "@zunoprestige" }
+  },
+  "about": {
+    "eyebrow": "Sobre nosotros",
+    "title": "Nuestra historia",
+    "lead": "[PROVISIONAL] Introducción a ZUNO PRESTIGE LLC.",
+    "sections": [
+      { "title": "Historia", "text": "[PROVISIONAL] La historia de la empresa, a proporcionar por ZUNO." },
+      { "title": "Filosofía", "text": "[PROVISIONAL] La filosofía de la empresa, a proporcionar por ZUNO." },
+      { "title": "Misión", "text": "[PROVISIONAL] La misión, a proporcionar por ZUNO." },
+      { "title": "Visión", "text": "[PROVISIONAL] La visión, a proporcionar por ZUNO." }
+    ]
+  },
+  "essence": {
+    "eyebrow": "Nuestra esencia",
+    "title": "Lo que nos define",
+    "lead": "[PROVISIONAL] Valores, calidad, excelencia floral y compromiso comercial internacional.",
+    "values": [
+      { "title": "Valores", "text": "[PROVISIONAL] A proporcionar por ZUNO." },
+      { "title": "Calidad", "text": "[PROVISIONAL] A proporcionar por ZUNO." },
+      { "title": "Excelencia floral", "text": "[PROVISIONAL] A proporcionar por ZUNO." },
+      { "title": "Compromiso internacional", "text": "[PROVISIONAL] A proporcionar por ZUNO." }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "Galería",
+    "title": "Flores y florícolas",
+    "lead": "[PROVISIONAL] Una selección de nuestras fotografías y videos.",
+    "imageAlt": "[Provisional] Fotografía de flores"
+  },
+  "contact": {
+    "eyebrow": "Contacto",
+    "title": "Hablemos",
+    "lead": "[PROVISIONAL] Cuéntanos qué necesitas y te responderemos.",
+    "info": "Información corporativa",
+    "emailLabel": "Correo",
+    "whatsappLabel": "WhatsApp",
+    "whatsappCta": "Escríbenos por WhatsApp",
+    "instagramLabel": "Instagram",
+    "form": {
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "company": "Empresa",
+      "message": "Mensaje",
+      "send": "Enviar mensaje",
+      "success": "Gracias. Tu mensaje ha sido enviado.",
+      "honeypot": "No rellenes esto si eres una persona:"
+    }
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "tagline": "From Nature to Art"
+  }
+}

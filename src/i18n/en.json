@@ -1,0 +1,98 @@
+{
+  "lang": { "name": "English", "short": "EN", "htmlLang": "en" },
+  "meta": {
+    "siteName": "ZUNO PRESTIGE LLC",
+    "home": { "title": "ZUNO PRESTIGE LLC | From Nature to Art", "description": "[PLACEHOLDER] Premium flowers for international buyers." },
+    "about": { "title": "About Us | ZUNO PRESTIGE LLC", "description": "[PLACEHOLDER] Our story, philosophy, mission and vision." },
+    "essence": { "title": "Our Essence | ZUNO PRESTIGE LLC", "description": "[PLACEHOLDER] Our values, quality and commitment to international trade." },
+    "gallery": { "title": "Gallery | ZUNO PRESTIGE LLC", "description": "[PLACEHOLDER] Photographs and videos of our flowers and farms." },
+    "contact": { "title": "Contact Us | ZUNO PRESTIGE LLC", "description": "[PLACEHOLDER] Get in touch with ZUNO PRESTIGE LLC." }
+  },
+  "common": {
+    "photo": "Photo",
+    "viewFull": "View full size",
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next",
+    "skip": "Skip to content"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "about": "About Us",
+    "essence": "Our Essence",
+    "gallery": "Gallery",
+    "contact": "Contact Us",
+    "menu": "Menu",
+    "switchLanguage": "Cambiar a español"
+  },
+  "home": {
+    "hero": { "eyebrow": "ZUNO PRESTIGE LLC", "title": "From Nature to Art", "scroll": "Scroll" },
+    "statement": {
+      "text": "[PLACEHOLDER] A short, poetic statement about flowers and how they make us feel.",
+      "cta": "Contact us"
+    },
+    "band": {
+      "text": "[PLACEHOLDER] A phrase about quality and floral excellence.",
+      "cta": "Our essence"
+    },
+    "story": {
+      "eyebrow": "Our story",
+      "title": "[PLACEHOLDER] A short introduction to ZUNO PRESTIGE LLC",
+      "text": "[PLACEHOLDER] Two or three sentences about who we are, to be provided by ZUNO.",
+      "cta": "About us"
+    },
+    "social": { "text": "Follow us on Instagram", "handle": "@zunoprestige" }
+  },
+  "about": {
+    "eyebrow": "About Us",
+    "title": "Our story",
+    "lead": "[PLACEHOLDER] Introduction to ZUNO PRESTIGE LLC.",
+    "sections": [
+      { "title": "History", "text": "[PLACEHOLDER] The history of the company, to be provided by ZUNO." },
+      { "title": "Philosophy", "text": "[PLACEHOLDER] The philosophy of the company, to be provided by ZUNO." },
+      { "title": "Mission", "text": "[PLACEHOLDER] The mission, to be provided by ZUNO." },
+      { "title": "Vision", "text": "[PLACEHOLDER] The vision, to be provided by ZUNO." }
+    ]
+  },
+  "essence": {
+    "eyebrow": "Our Essence",
+    "title": "What defines us",
+    "lead": "[PLACEHOLDER] Values, quality, floral excellence and international commercial commitment.",
+    "values": [
+      { "title": "Values", "text": "[PLACEHOLDER] To be provided by ZUNO." },
+      { "title": "Quality", "text": "[PLACEHOLDER] To be provided by ZUNO." },
+      { "title": "Floral excellence", "text": "[PLACEHOLDER] To be provided by ZUNO." },
+      { "title": "International commitment", "text": "[PLACEHOLDER] To be provided by ZUNO." }
+    ]
+  },
+  "gallery": {
+    "eyebrow": "Gallery",
+    "title": "Flowers and farms",
+    "lead": "[PLACEHOLDER] A selection of our photographs and videos.",
+    "imageAlt": "[Placeholder] Photograph of flowers"
+  },
+  "contact": {
+    "eyebrow": "Contact Us",
+    "title": "Let's talk",
+    "lead": "[PLACEHOLDER] Tell us about your needs and we will get back to you.",
+    "info": "Company information",
+    "emailLabel": "Email",
+    "whatsappLabel": "WhatsApp",
+    "whatsappCta": "Chat on WhatsApp",
+    "instagramLabel": "Instagram",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "message": "Message",
+      "send": "Send message",
+      "success": "Thank you. Your message has been sent.",
+      "honeypot": "Don't fill this out if you're human:"
+    }
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "tagline": "From Nature to Art"
+  }
+}

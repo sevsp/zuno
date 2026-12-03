@@ -1,0 +1,22 @@
+---
+// Raíz del sitio: lleva al idioma del navegador (español) o al inglés por defecto.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZUNO PRESTIGE LLC</title>
+    <meta http-equiv="refresh" content="0; url=/en/" />
+    <link rel="canonical" href="https://zunoprestige.com/en/" />
+    <meta name="robots" content="noindex" />
+    <script is:inline>
+      var l = (navigator.language || 'en').toLowerCase();
+      location.replace(l.indexOf('es') === 0 ? '/es/' : '/en/');
+    </script>
+  </head>
+  <body>
+    <a href="/en/">ZUNO PRESTIGE LLC</a>
+  </body>
+</html>

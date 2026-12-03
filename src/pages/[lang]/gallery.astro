@@ -1,0 +1,97 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import { getDict, langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = getDict(lang);
+
+// TODO(ZUNO): reemplazar los recuadros por las fotografías reales
+// (<Image /> de astro:assets). El visor funciona igual con imágenes.
+const items = Array.from({ length: 12 }, (_, i) => i + 1);
+const ratios = ['4 / 5', '1 / 1', '4 / 3', '1 / 1', '4 / 5', '4 / 3'];
+---
+
+<Base lang={lang} page="gallery">
+  <PageHero eyebrow={t.gallery.eyebrow} title={t.gallery.title} lead={t.gallery.lead} />
+
+  <section class="section gallery-section">
+    <div class="container">
+      <ul class="gallery" role="list" data-gallery>
+        {
+          items.map((n) => (
+            <li>
+              <button type="button" class="tile" aria-label={`${t.common.viewFull}: ${n}`}>
+                <Photo ratio={ratios[(n - 1) % ratios.length]} label={String(n).padStart(2, '0')} alt={`${t.gallery.imageAlt} ${n}`} />
+              </button>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <dialog class="viewer" id="viewer" aria-label={t.common.viewFull}>
+    <button type="button" class="viewer__close" data-close aria-label={t.common.close}>×</button>
+    <button type="button" class="viewer__nav viewer__prev" data-prev aria-label={t.common.prev}>‹</button>
+    <div class="viewer__stage" data-stage></div>
+    <button type="button" class="viewer__nav viewer__next" data-next aria-label={t.common.next}>›</button>
+  </dialog>
+</Base>
+
+<style>
+  .gallery-section { padding-top: 2rem; }
+  .gallery { list-style: none; margin: 0; padding: 0; columns: 1; column-gap: 1rem; }
+  .gallery li { break-inside: avoid; margin-bottom: 1rem; }
+  @media (min-width: 40rem) { .gallery { columns: 2; } }
+  @media (min-width: 64rem) { .gallery { columns: 3; } }
+
+  .tile { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; transition: opacity 0.2s; }
+  .tile:hover { opacity: 0.85; }
+
+  .viewer {
+    width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 0;
+    border: 0; background: rgb(15 15 15 / 0.95); color: #fff;
+  }
+  .viewer[open] { display: grid; grid-template-columns: auto 1fr auto; align-items: center; }
+  .viewer::backdrop { background: rgb(15 15 15 / 0.95); }
+  .viewer__stage { display: grid; place-items: center; padding: 3rem 0.5rem; min-width: 0; }
+  .viewer__stage :global(.photo) { max-height: 80vh; width: auto; max-width: min(90vw, 70rem); min-width: min(70vw, 28rem); }
+  .viewer__stage :global(img) { max-height: 85vh; width: auto; margin-inline: auto; }
+  .viewer__nav, .viewer__close {
+    background: none; border: 0; color: #fff; cursor: pointer; font-size: 2.5rem; line-height: 1; padding: 1rem;
+  }
+  .viewer__close { position: absolute; top: 0.5rem; right: 0.75rem; z-index: 1; }
+  .viewer__nav:hover, .viewer__close:hover { color: var(--sand); }
+</style>
+
+<script>
+  const gallery = document.querySelector('[data-gallery]');
+  const viewer = document.getElementById('viewer') as HTMLDialogElement | null;
+  const stage = viewer?.querySelector('[data-stage]');
+  const tiles = Array.from(gallery?.querySelectorAll<HTMLElement>('.tile') ?? []);
+  let current = 0;
+
+  function show(i: number) {
+    if (!stage || !tiles.length) return;
+    current = (i + tiles.length) % tiles.length;
+    const source = tiles[current].firstElementChild;
+    stage.replaceChildren(source ? (source.cloneNode(true) as Element) : '');
+  }
+  tiles.forEach((tile, i) =>
+    tile.addEventListener('click', () => {
+      show(i);
+      viewer?.showModal();
+    }),
+  );
+  viewer?.querySelector('[data-close]')?.addEventListener('click', () => viewer.close());
+  viewer?.querySelector('[data-prev]')?.addEventListener('click', () => show(current - 1));
+  viewer?.querySelector('[data-next]')?.addEventListener('click', () => show(current + 1));
+  viewer?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+</script>

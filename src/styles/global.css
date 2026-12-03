@@ -1,0 +1,134 @@
+@import '@fontsource-variable/cormorant-garamond';
+@import '@fontsource-variable/jost';
+
+/* ---------------------------------------------------------------
+   Variables de diseño. PALETA PROVISIONAL: reemplazar por la real
+   de ZUNO en cuanto la entreguen. Todo el sitio se actualiza aquí.
+   Estética editorial: base blanca y negra, la fotografía pone el color.
+---------------------------------------------------------------- */
+:root {
+  --ink: #1d1d1d;
+  --body: #404040;
+  --muted: #6e6e6a;
+  --line: #e6e6e2;
+  --tint: #f5f5f1;
+  --sand: #c6c5b3;
+  --bg: #ffffff;
+  --accent: #2e4a3b;
+  --accent-ink: #ffffff;
+
+  --font-serif: 'Cormorant Garamond Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Jost Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --max: 76rem;
+  --header-h: 4.5rem;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--body);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, video, svg { max-width: 100%; display: block; }
+
+h1, h2, h3 {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+h1 { font-size: clamp(2.75rem, 8vw, 5.5rem); }
+h2 { font-size: clamp(2rem, 4.5vw, 3.25rem); }
+h3 { font-size: 1.5rem; }
+
+p { margin: 0; }
+
+a { color: var(--ink); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--accent); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0; z-index: 100;
+  background: var(--accent); color: var(--accent-ink); padding: 0.75rem 1rem;
+}
+.skip-link:focus { left: 0; }
+
+/* ---------- Maquetación ---------- */
+.container { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.container--narrow { max-width: 46rem; }
+.wide { max-width: 90rem; }
+
+.section { padding-block: clamp(4rem, 10vw, 8rem); }
+.section--tint { background: var(--tint); }
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.lead { max-width: 38rem; margin-top: 1.5rem; font-size: 1.25rem; color: var(--muted); }
+
+.center { text-align: center; }
+.center .lead { margin-inline: auto; }
+
+/* Bloque dividido: foto + texto, alternable */
+.split { display: grid; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.split h2 { margin-bottom: 1.25rem; }
+@media (min-width: 52rem) {
+  .split { grid-template-columns: 1fr 1fr; }
+  .split--reverse > :first-child { order: 2; }
+}
+
+/* ---------- Botones: enlace de texto con subrayado fino ---------- */
+.btn {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0 0 0.35rem;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.btn:hover { color: var(--accent); }
+.btn--solid {
+  padding: 1rem 2rem;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.btn--solid:hover { background: transparent; color: var(--accent); }
+.btn--light { color: #fff; }
+.btn--light:hover { color: var(--sand); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}

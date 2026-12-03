@@ -1,0 +1,54 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { getDict, langPaths, type Lang } from '../../i18n';
+import { site } from '../../config/site';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = getDict(lang);
+const c = t.contact;
+---
+
+<Base lang={lang} page="contact">
+  <PageHero eyebrow={c.eyebrow} title={c.title} lead={c.lead} />
+  <section class="section">
+    <div class="container layout">
+      <ContactForm lang={lang} />
+
+      <aside class="info">
+        <h2>{c.info}</h2>
+        <dl>
+          <dt>{c.emailLabel}</dt>
+          <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+          <dt>{c.whatsappLabel}</dt>
+          <dd>
+            <a href={`https://wa.me/${site.whatsapp}`} rel="noopener" target="_blank">
+              {c.whatsappCta}
+            </a>
+          </dd>
+          <dt>{c.instagramLabel}</dt>
+          <dd><a href={site.instagram} rel="noopener" target="_blank">Instagram</a></dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .layout { display: grid; gap: 3rem; }
+  .info h2 { font-size: 1.5rem; margin-bottom: 1.5rem; }
+  dt {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  dd { margin: 0.25rem 0 1.5rem; }
+  @media (min-width: 56rem) {
+    .layout { grid-template-columns: 3fr 2fr; gap: 5rem; }
+  }
+</style>

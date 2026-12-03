@@ -1,0 +1,21 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  lead?: string;
+}
+const { eyebrow, title, lead } = Astro.props;
+---
+
+<section class="hero">
+  <div class="container container--narrow center">
+    <span class="eyebrow">{eyebrow}</span>
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: clamp(4rem, 11vw, 8rem) clamp(2.5rem, 6vw, 4rem); }
+  .hero h1 { font-size: clamp(2.5rem, 7vw, 4.5rem); }
+</style>

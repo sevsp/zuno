@@ -1,0 +1,43 @@
+---
+import { getDict, pagePath, type Lang } from '../i18n';
+import { site } from '../config/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = getDict(lang);
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <p class="footer__brand">{site.name}</p>
+      <p class="footer__tagline">{t.footer.tagline}</p>
+    </div>
+    <ul class="footer__links">
+      <li><a href={pagePath(lang, 'about')}>{t.nav.about}</a></li>
+      <li><a href={pagePath(lang, 'essence')}>{t.nav.essence}</a></li>
+      <li><a href={pagePath(lang, 'gallery')}>{t.nav.gallery}</a></li>
+      <li><a href={pagePath(lang, 'contact')}>{t.nav.contact}</a></li>
+    </ul>
+  </div>
+  <div class="container footer__legal">
+    <small>© {year} {site.name}. {t.footer.rights}</small>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--line); padding-block: 3rem 2rem; background: var(--tint); }
+  .footer__inner { display: grid; gap: 2rem; }
+  .footer__brand { font-family: var(--font-serif); font-size: 1.25rem; color: var(--ink); }
+  .footer__tagline { color: var(--accent); font-style: italic; font-family: var(--font-serif); }
+  .footer__links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .footer__links a { color: var(--body); text-decoration: none; font-size: 0.875rem; }
+  .footer__links a:hover { color: var(--accent); }
+  .footer__legal { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); }
+  @media (min-width: 48rem) {
+    .footer__inner { grid-template-columns: 1fr auto; align-items: start; }
+  }
+</style>

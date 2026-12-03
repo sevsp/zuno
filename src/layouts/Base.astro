@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getDict, languages, pagePath, type Lang, type PageSlug } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  page: PageSlug;
+}
+const { lang, page } = Astro.props;
+const t = getDict(lang);
+
+const key = (page || 'home') as 'home' | 'about' | 'essence' | 'gallery' | 'contact';
+const meta = t.meta[key];
+
+const site = Astro.site!;
+const canonical = new URL(pagePath(lang, page), site).href;
+---
+
+<!doctype html>
+<html lang={t.lang.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="theme-color" content="#2e4a3b" />
+    <link rel="canonical" href={canonical} />
+    {
+      languages.map((l) => (
+        <link rel="alternate" hreflang={l} href={new URL(pagePath(l, page), site).href} />
+      ))
+    }
+    <link rel="alternate" hreflang="x-default" href={new URL(pagePath('en', page), site).href} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.meta.siteName} />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_ES'} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.common.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

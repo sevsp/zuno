@@ -1,0 +1,82 @@
+---
+import { getDict, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const f = getDict(lang).contact.form;
+---
+
+<!-- Netlify Forms: se detecta al publicar. La acción lleva a la misma página con ?sent -->
+<form
+  name="contact"
+  method="POST"
+  action={`/${lang}/contact/?sent=1`}
+  data-netlify="true"
+  netlify-honeypot="bot-field"
+  class="form"
+>
+  <input type="hidden" name="form-name" value="contact" />
+  <input type="hidden" name="language" value={lang} />
+  <p hidden>
+    <label>{f.honeypot} <input name="bot-field" /></label>
+  </p>
+
+  <p class="form__ok" id="form-ok" hidden role="status">{f.success}</p>
+
+  <label>
+    <span>{f.name}</span>
+    <input type="text" name="name" autocomplete="name" required />
+  </label>
+  <label>
+    <span>{f.email}</span>
+    <input type="email" name="email" autocomplete="email" required />
+  </label>
+  <label>
+    <span>{f.company}</span>
+    <input type="text" name="company" autocomplete="organization" />
+  </label>
+  <label>
+    <span>{f.message}</span>
+    <textarea name="message" rows="6" required></textarea>
+  </label>
+  <button class="btn btn--solid" type="submit">{f.send}</button>
+</form>
+
+<style>
+  .form { display: grid; gap: 1.25rem; }
+  label { display: grid; gap: 0.4rem; }
+  label span {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  input,
+  textarea {
+    width: 100%;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font: inherit;
+    color: var(--ink);
+    background: var(--bg);
+  }
+  input:focus,
+  textarea:focus { border-color: var(--accent); outline: none; }
+  .form button { justify-self: start; }
+  .form__ok {
+    padding: 0.9rem 1rem;
+    background: var(--tint);
+    border-left: 3px solid var(--accent);
+    color: var(--ink);
+  }
+</style>
+
+<script>
+  if (new URLSearchParams(location.search).has('sent')) {
+    document.getElementById('form-ok')?.removeAttribute('hidden');
+  }
+</script>

@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import { getDict, langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = getDict(lang);
+---
+
+<Base lang={lang} page="about">
+  <PageHero eyebrow={t.about.eyebrow} title={t.about.title} lead={t.about.lead} />
+
+  <div class="container wide">
+    <Photo ratio="21 / 9" label={t.common.photo} alt="" />
+  </div>
+
+  {
+    t.about.sections.map((s, i) => (
+      <section class="section">
+        <div class:list={['container', 'split', { 'split--reverse': i % 2 === 1 }]}>
+          <Photo ratio="4 / 5" label={t.common.photo} alt="" />
+          <div>
+            <h2>{s.title}</h2>
+            <p class="lead">{s.text}</p>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</Base>

@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import { getDict, langPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = getDict(lang);
+---
+
+<Base lang={lang} page="essence">
+  <PageHero eyebrow={t.essence.eyebrow} title={t.essence.title} lead={t.essence.lead} />
+
+  {
+    t.essence.values.map((v, i) => (
+      <section class="section">
+        <div class:list={['container', 'split', { 'split--reverse': i % 2 === 1 }]}>
+          <Photo ratio="4 / 3" label={t.common.photo} alt="" />
+          <div>
+            <span class="step">{String(i + 1).padStart(2, '0')}</span>
+            <h2>{v.title}</h2>
+            <p class="lead">{v.text}</p>
+          </div>
+        </div>
+      </section>
+    ))
+  }
+</Base>
+
+<style>
+  .step {
+    display: block;
+    margin-bottom: 0.75rem;
+    font-family: var(--font-serif);
+    font-size: 3.5rem;
+    line-height: 1;
+    font-style: italic;
+    color: var(--accent);
+  }
+</style>

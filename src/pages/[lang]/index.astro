@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import { getDict, langPaths, pagePath, type Lang } from '../../i18n';
+import { site } from '../../config/site';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = getDict(lang);
+const h = t.home;
+const strip = [1, 2, 3, 4, 5, 6];
+---
+
+<Base lang={lang} page="">
+  <!-- 1. Portada: foto a todo el ancho -->
+  <section class="hero">
+    <Photo ratio="auto" tone="dark" alt="" class="hero__photo" />
+    <div class="hero__text">
+      <span class="eyebrow">{h.hero.eyebrow}</span>
+      <h1>{h.hero.title}</h1>
+    </div>
+    <a class="hero__scroll" href="#statement">{h.hero.scroll}</a>
+  </section>
+
+  <!-- 2. Frase + botón -->
+  <section id="statement" class="section">
+    <div class="container container--narrow center">
+      <h2>{h.statement.text}</h2>
+      <a class="btn" href={pagePath(lang, 'contact')}>{h.statement.cta}</a>
+    </div>
+  </section>
+
+  <!-- 3. Banda de foto con frase -->
+  <section class="band">
+    <Photo ratio="auto" tone="dark" alt="" class="band__photo" />
+    <div class="band__text">
+      <h2>{h.band.text}</h2>
+      <a class="btn btn--light" href={pagePath(lang, 'essence')}>{h.band.cta}</a>
+    </div>
+  </section>
+
+  <!-- 4. Historia: foto + texto -->
+  <section class="section">
+    <div class="container split">
+      <Photo ratio="4 / 5" label={t.common.photo} alt="" />
+      <div>
+        <span class="eyebrow">{h.story.eyebrow}</span>
+        <h2>{h.story.title}</h2>
+        <p class="lead">{h.story.text}</p>
+        <a class="btn" href={pagePath(lang, 'about')}>{h.story.cta}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Instagram -->
+  <section class="section section--tint">
+    <div class="container center">
+      <p class="social">
+        {h.social.text}
+        <a href={site.instagram} target="_blank" rel="noopener">{h.social.handle}</a>
+      </p>
+      <ul class="strip" role="list">
+        {strip.map((n) => <li><Photo ratio="1 / 1" label={String(n).padStart(2, '0')} alt="" /></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero { position: relative; min-height: min(calc(100svh - var(--header-h)), 52rem); display: grid; }
+  .hero :global(.hero__photo) { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  .hero__text { position: relative; align-self: center; text-align: center; color: #fff; padding: var(--gutter); }
+  .hero__text :global(.eyebrow) { color: var(--sand); }
+  .hero__text h1 { color: #fff; font-style: italic; }
+  .hero__scroll {
+    position: absolute; bottom: 1.75rem; left: 50%; transform: translateX(-50%);
+    color: #fff; font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase;
+  }
+  .hero__scroll:hover { color: var(--sand); }
+
+  .band { position: relative; min-height: min(70svh, 40rem); display: grid; }
+  .band :global(.band__photo) { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  .band__text { position: relative; align-self: center; text-align: center; max-width: 46rem; margin-inline: auto; padding: var(--gutter); }
+  .band__text h2 { color: #fff; }
+
+  .social { font-family: var(--font-serif); font-size: 1.75rem; color: var(--ink); margin-bottom: 2rem; }
+  .social a { color: var(--accent); font-style: italic; margin-left: 0.4rem; }
+  .strip { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 40rem) { .strip { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 64rem) { .strip { grid-template-columns: repeat(6, 1fr); } }
+</style>
