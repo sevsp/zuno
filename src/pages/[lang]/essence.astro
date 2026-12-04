@@ -15,7 +15,7 @@ const t = getDict(lang);
 
   {
     t.essence.values.map((v, i) => (
-      <section class="section">
+      <section class="section" data-dot>
         <div class:list={['container', 'split', { 'split--reverse': i % 2 === 1 }]}>
           <Photo ratio="4 / 3" label={t.common.photo} alt="" />
           <div>

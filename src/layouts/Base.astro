@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Loader from '../components/Loader.astro';
+import ScrollDots from '../components/ScrollDots.astro';
 import { getDict, languages, pagePath, type Lang, type PageSlug } from '../i18n';
 
 interface Props {
@@ -43,13 +45,22 @@ const canonical = new URL(pagePath(lang, page), site).href;
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
+    <!-- Pantalla de carga: solo en la primera visita de la sesión y con JavaScript activo.
+         Se decide aquí, antes del primer pintado, para que no haya parpadeo. -->
+    <script is:inline>
+      try {
+        if (!sessionStorage.getItem('zuno-loaded')) document.documentElement.classList.add('has-loader');
+      } catch (e) {}
+    </script>
   </head>
   <body>
+    <Loader lang={lang} />
     <a class="skip-link" href="#main">{t.common.skip}</a>
     <Header lang={lang} page={page} />
     <main id="main">
       <slot />
     </main>
     <Footer lang={lang} />
+    <ScrollDots lang={lang} />
   </body>
 </html>

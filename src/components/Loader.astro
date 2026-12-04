@@ -1,0 +1,273 @@
+---
+import { getDict, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = getDict(lang);
+
+// Pétalos: 8 exteriores (largos) y 8 interiores (cortos, girados 22,5°).
+const outer = Array.from({ length: 8 }, (_, i) => ({ angle: i * 45, delay: 0.15 + i * 0.09 }));
+const inner = Array.from({ length: 8 }, (_, i) => ({ angle: i * 45 + 22.5, delay: 0.95 + i * 0.07 }));
+---
+
+<!--
+  Pantalla de carga. Solo se muestra si el <script> del <head> (Base.astro) añadió
+  la clase "has-loader" a <html>: primera visita de la sesión y con JavaScript activo.
+  Sin JavaScript, o en las visitas siguientes, no existe para el usuario.
+-->
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label={t.common.loading}>
+  <div class="loader__inner">
+    <svg class="flower" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+      <g class="flower__spin">
+        {
+          outer.map((p) => (
+            <g transform={`rotate(${p.angle} 100 100)`}>
+              <path
+                class="petal petal--outer"
+                style={`--d:${p.delay}s`}
+                pathLength="1"
+                d="M100 100 C 70 78, 72 32, 100 12 C 128 32, 130 78, 100 100 Z"
+              />
+            </g>
+          ))
+        }
+        {
+          inner.map((p) => (
+            <g transform={`rotate(${p.angle} 100 100)`}>
+              <path
+                class="petal petal--inner"
+                style={`--d:${p.delay}s`}
+                pathLength="1"
+                d="M100 100 C 84 88, 85 62, 100 50 C 115 62, 116 88, 100 100 Z"
+              />
+            </g>
+          ))
+        }
+        <circle class="flower__ring" cx="100" cy="100" r="13" />
+        <circle class="flower__core" cx="100" cy="100" r="6.5" />
+      </g>
+    </svg>
+
+    <p class="loader__brand">ZUNO <span>PRESTIGE</span></p>
+    <p class="loader__tag">{t.footer.tagline}</p>
+
+    <div
+      class="loader__bar"
+      role="progressbar"
+      aria-label={t.common.loading}
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <span></span>
+    </div>
+    <p class="loader__pct" aria-hidden="true">000</p>
+  </div>
+</div>
+
+<style is:global>
+  :root { --loader-bg: #0f2219; --loader-ink: #c6c5b3; --loader-soft: #eef2ea; }
+
+  /* Oculto por defecto: sin JavaScript nunca se ve ni bloquea nada */
+  .loader { display: none; }
+
+  html.has-loader { overflow: hidden; }
+  html.has-loader .loader {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    background: var(--loader-bg);
+    color: var(--loader-ink);
+    transition: transform 0.95s cubic-bezier(0.77, 0, 0.18, 1);
+  }
+  .loader.is-done { transform: translateY(-100%); }
+
+  .loader__inner {
+    display: grid;
+    justify-items: center;
+    gap: 0;
+    padding: 1.5rem;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .loader.is-leaving .loader__inner { opacity: 0; transform: translateY(-1rem); }
+
+  /* ---------- Flor ---------- */
+  .flower { width: clamp(9rem, 28vw, 13rem); height: auto; overflow: visible; }
+  .flower__spin {
+    transform-origin: 100px 100px;
+    animation: spin 26s linear 2.4s infinite;
+  }
+
+  .petal {
+    fill: var(--loader-ink);
+    fill-opacity: 0;
+    stroke: var(--loader-ink);
+    stroke-width: 1.4;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation:
+      draw 1.1s cubic-bezier(0.5, 0, 0.2, 1) var(--d) forwards,
+      fill-in 0.9s ease calc(var(--d) + 0.75s) forwards;
+  }
+  .petal--outer { --fill: 0.14; }
+  .petal--inner { --fill: 0.32; }
+
+  .flower__ring {
+    fill: none;
+    stroke: var(--loader-ink);
+    stroke-width: 1;
+    stroke-dasharray: 2 3.5;
+    opacity: 0;
+    transform-origin: 100px 100px;
+    animation: pop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 1.65s forwards;
+  }
+  .flower__core {
+    fill: var(--loader-soft);
+    opacity: 0;
+    transform-origin: 100px 100px;
+    animation: pop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 1.8s forwards;
+  }
+
+  /* ---------- Marca ---------- */
+  .loader__brand {
+    margin: 2.25rem 0 0;
+    font-family: var(--font-serif);
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+    line-height: 1;
+    color: var(--loader-soft);
+    letter-spacing: 0.3em;
+    text-indent: 0.3em; /* compensa el espaciado final para centrar */
+    opacity: 0;
+    animation: brand-in 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s forwards;
+  }
+  .loader__brand span { font-style: italic; color: var(--loader-ink); }
+  .loader__tag {
+    margin: 0.9rem 0 0;
+    font-size: 0.6875rem;
+    letter-spacing: 0.34em;
+    text-indent: 0.34em;
+    text-transform: uppercase;
+    color: var(--loader-ink);
+    opacity: 0;
+    animation: fade-in 1s ease 1.7s forwards;
+  }
+
+  /* ---------- Progreso ---------- */
+  .loader__bar {
+    position: relative;
+    width: min(16rem, 62vw);
+    height: 2px;
+    margin-top: 2.5rem;
+    background: rgb(198 197 179 / 0.18);
+    overflow: hidden;
+  }
+  .loader__bar span {
+    position: absolute;
+    inset: 0;
+    background: var(--loader-ink);
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+  }
+  .loader__pct {
+    margin: 0.75rem 0 0;
+    font-family: var(--font-serif);
+    font-size: 0.9rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.2em;
+    color: var(--loader-ink);
+    opacity: 0.8;
+  }
+
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fill-in { to { fill-opacity: var(--fill, 0.2); } }
+  @keyframes pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: scale(1); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes brand-in {
+    from { opacity: 0; letter-spacing: 0.7em; text-indent: 0.7em; }
+    to { opacity: 1; letter-spacing: 0.3em; text-indent: 0.3em; }
+  }
+  @keyframes fade-in { to { opacity: 0.85; } }
+
+  /* Movimiento reducido: flor estática, sin giro ni trazos animados */
+  @media (prefers-reduced-motion: reduce) {
+    .flower__spin { animation: none; }
+    .petal { animation: none; stroke-dashoffset: 0; fill-opacity: var(--fill, 0.2); }
+    .flower__ring, .flower__core { animation: none; opacity: 1; }
+    .loader__brand { animation: none; opacity: 1; }
+    .loader__tag { animation: none; opacity: 0.85; }
+    html.has-loader .loader { transition: opacity 0.3s ease; }
+    .loader.is-done { transform: none; opacity: 0; }
+  }
+</style>
+
+<script>
+  const html = document.documentElement;
+  const loader = document.getElementById('loader');
+
+  if (loader && html.classList.contains('has-loader')) {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const MIN_MS = reduce ? 300 : 2300; // deja terminar de florecer
+    const MAX_MS = 8000; // seguridad: nunca retener la página más de esto
+    const start = performance.now();
+
+    const bar = loader.querySelector<HTMLElement>('.loader__bar')!;
+    const pct = loader.querySelector<HTMLElement>('.loader__pct')!;
+
+    let target = 12; // lo que ya se cargó de verdad (se actualiza por etapas)
+    let shown = 0;
+    let finished = false;
+
+    const stage = (value: number) => { target = Math.max(target, value); };
+
+    // Etapas reales de carga: HTML listo → fuentes → todo el contenido
+    if (document.readyState !== 'loading') stage(45);
+    else document.addEventListener('DOMContentLoaded', () => stage(45), { once: true });
+
+    document.fonts?.ready.then(() => stage(75));
+
+    const onLoaded = () => stage(100);
+    if (document.readyState === 'complete') onLoaded();
+    else window.addEventListener('load', onLoaded, { once: true });
+
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      loader.classList.add('is-leaving');
+      setTimeout(() => {
+        loader.classList.add('is-done');
+        setTimeout(() => {
+          html.classList.remove('has-loader');
+          try { sessionStorage.setItem('zuno-loaded', '1'); } catch {}
+        }, reduce ? 350 : 1000);
+      }, reduce ? 0 : 420);
+    };
+
+    const tick = () => {
+      const elapsed = performance.now() - start;
+      // Si la carga real tarda, avanza despacio hasta el 90 % para no parecer congelada
+      if (target < 90) target = Math.min(90, Math.max(target, 12 + elapsed / 180));
+
+      shown += (target - shown) * 0.09;
+      if (target - shown < 0.4) shown = target;
+
+      const value = Math.round(shown);
+      bar.style.setProperty('--p', String(shown / 100));
+      bar.setAttribute('aria-valuenow', String(value));
+      pct.textContent = String(value).padStart(3, '0');
+
+      if ((shown >= 100 && elapsed >= MIN_MS) || elapsed >= MAX_MS) {
+        bar.style.setProperty('--p', '1');
+        pct.textContent = '100';
+        finish();
+        return;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+</script>

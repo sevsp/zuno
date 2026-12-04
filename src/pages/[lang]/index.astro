@@ -14,7 +14,7 @@ const strip = [1, 2, 3, 4, 5, 6];
 
 <Base lang={lang} page="">
   <!-- 1. Portada: foto a todo el ancho -->
-  <section class="hero">
+  <section class="hero" data-dot data-dark>
     <Photo ratio="auto" tone="dark" alt="" class="hero__photo" />
     <div class="hero__text">
       <span class="eyebrow">{h.hero.eyebrow}</span>
@@ -24,7 +24,7 @@ const strip = [1, 2, 3, 4, 5, 6];
   </section>
 
   <!-- 2. Frase + botón -->
-  <section id="statement" class="section">
+  <section id="statement" class="section" data-dot>
     <div class="container container--narrow center">
       <h2>{h.statement.text}</h2>
       <a class="btn" href={pagePath(lang, 'contact')}>{h.statement.cta}</a>
@@ -32,7 +32,7 @@ const strip = [1, 2, 3, 4, 5, 6];
   </section>
 
   <!-- 3. Banda de foto con frase -->
-  <section class="band">
+  <section class="band" data-dot data-dark>
     <Photo ratio="auto" tone="dark" alt="" class="band__photo" />
     <div class="band__text">
       <h2>{h.band.text}</h2>
@@ -41,7 +41,7 @@ const strip = [1, 2, 3, 4, 5, 6];
   </section>
 
   <!-- 4. Historia: foto + texto -->
-  <section class="section">
+  <section class="section" data-dot>
     <div class="container split">
       <Photo ratio="4 / 5" label={t.common.photo} alt="" />
       <div>
@@ -54,7 +54,7 @@ const strip = [1, 2, 3, 4, 5, 6];
   </section>
 
   <!-- 5. Instagram -->
-  <section class="section section--tint">
+  <section class="section section--tint" data-dot>
     <div class="container center">
       <p class="social">
         {h.social.text}

@@ -14,7 +14,10 @@
     "close": "Close",
     "prev": "Previous",
     "next": "Next",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "loading": "Loading",
+    "sections": "Page sections",
+    "section": "Section"
   },
   "nav": {
     "label": "Main navigation",

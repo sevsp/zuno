@@ -18,6 +18,8 @@ Sitio corporativo de 5 páginas, bilingüe (inglés base + español), hecho en c
 - `src/layouts/Base.astro`: head, SEO, hreflang, cabecera y pie.
 - `src/styles/global.css`: variables de diseño (paleta provisional) y utilidades.
 - `src/components/Photo.astro`: foto provisional. Al llegar las fotos reales, reemplazar su contenido por `<Image />` de `astro:assets`.
+- `src/components/Loader.astro`: pantalla de carga (flor animada, nombre y barra de progreso real). Solo en la primera visita de cada sesión (`sessionStorage`, clave `zuno-loaded`), solo con JavaScript, con límite de 8 s y respetando `prefers-reduced-motion`. Su decisión se toma en un script del `<head>` de `Base.astro` para evitar parpadeos.
+- `src/components/ScrollDots.astro`: puntos laterales de scroll. Se generan solos a partir de las secciones con `data-dot` dentro de `<main>`; `data-dark` indica fondo oscuro. Al añadir una sección nueva a una página, marcarla con `data-dot`.
 - Diseño de referencia: NECTAR (nectarfloraldesigns.com), solo en estructura y estilo editorial (portada fotográfica, bloques foto+frase, galería con visor). No reutilizar sus fotos, textos ni marca.
 - Tipografías libres (autohospedadas con fontsource): Cormorant Garamond (títulos) y Jost (texto). Las de NECTAR son comerciales y no se usan.
 - Node mínimo: 22.23.4 (requisito de Astro 7).

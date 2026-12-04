@@ -1,0 +1,117 @@
+---
+import { getDict, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+
+<!--
+  Puntos laterales de scroll. Se construyen en el navegador a partir de las
+  secciones marcadas con data-dot dentro de <main>. Sin JavaScript no existen
+  y la página funciona igual. Una sección con data-dark tiene fondo oscuro.
+-->
+<nav class="dots" aria-label={t.common.sections} data-prefix={t.common.section} hidden></nav>
+
+<style is:global>
+  .dots {
+    position: fixed;
+    top: 50%;
+    right: clamp(0.35rem, 1.6vw, 1.5rem);
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    transform: translateY(-50%);
+    --dot: rgb(29 29 29 / 0.28);
+    --dot-active: var(--accent);
+    transition: opacity 0.4s ease;
+  }
+  .dots[hidden] { display: none; }
+  .dots.on-dark { --dot: rgb(255 255 255 / 0.4); --dot-active: #fff; }
+
+  .dots button {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    padding: 0.3rem 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .dots button span {
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--dot);
+    transition: height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.3s ease, transform 0.2s ease;
+  }
+  .dots button:hover span { transform: scale(1.35); background: var(--dot-active); }
+  .dots button[aria-current='true'] span { height: 1.75rem; background: var(--dot-active); }
+  .dots button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+  /* Cada sección deja sitio a la cabecera fija al saltar hasta ella */
+  [data-dot] { scroll-margin-top: var(--header-h); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dots button span { transition: none; }
+  }
+</style>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('.dots');
+  const sections = Array.from(document.querySelectorAll<HTMLElement>('main [data-dot]'));
+
+  if (nav && sections.length > 1) {
+    const prefix = nav.dataset.prefix ?? '';
+    const buttons = sections.map((section, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.setAttribute('aria-label', `${prefix} ${i + 1} / ${sections.length}`);
+      b.appendChild(document.createElement('span'));
+      b.addEventListener('click', () => {
+        const instant = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // La primera sección sube al principio de la página
+        if (i === 0) window.scrollTo({ top: 0, behavior: instant ? 'auto' : 'smooth' });
+        else section.scrollIntoView({ behavior: instant ? 'auto' : 'smooth', block: 'start' });
+      });
+      nav.appendChild(b);
+      return b;
+    });
+
+    const activate = (index: number) => {
+      buttons.forEach((b, i) => {
+        if (i === index) b.setAttribute('aria-current', 'true');
+        else b.removeAttribute('aria-current');
+      });
+      nav.classList.toggle('on-dark', sections[index].hasAttribute('data-dark'));
+    };
+
+    // Activa la sección que cruza la línea central de la pantalla
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) activate(sections.indexOf(e.target as HTMLElement));
+        }
+      },
+      { rootMargin: '-49% 0px -49% 0px', threshold: 0 },
+    );
+    sections.forEach((s) => io.observe(s));
+
+    // Al llegar al final de la página, queda marcada la última sección
+    addEventListener(
+      'scroll',
+      () => {
+        if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) activate(sections.length - 1);
+      },
+      { passive: true },
+    );
+
+    activate(0);
+    nav.hidden = false;
+  }
+</script>
